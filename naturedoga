@@ -1,0 +1,105 @@
+import discord  # Discord ile çalışmamızı sağlayan ana kütüphane.
+from discord.ext import commands  # Botumuza komutlar eklememizi kolaylaştıran bir sistem.
+import os
+import random
+import requests
+
+# Botun mesajları görmesi ve onlara tepki vermesi için izin ayarları yapıyoruz.
+intents = discord.Intents.default()  # Varsayılan izin ayarlarını alıyoruz.
+intents.message_content = True  # Botun mesaj içeriklerini görmesine izin veriyoruz.
+
+# Botumuzu başlatıyoruz.
+bot = commands.Bot(command_prefix='$', intents=intents)
+# $ işareti, komutlarımızın başına yazmamız gereken özel bir işarettir.
+# Örneğin, bir komut çağırmak için "$hello" yazmamız gerekir..
+
+# Bot Discord'a bağlandığında çalışacak bir kod yazıyoruz.
+@bot.event  # Bu, belirli olaylar olduğunda çalışan kod parçalarını belirtmek için kullanılır.
+async def on_ready():  # Bot Discord'a başarıyla bağlandığında çalışacak olan kod.
+    print(f'{bot.user} olarak giriş yaptık')  # Konsolda, bot
+
+# Bot için bir komut ekliyoruz.
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def hello(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'Merhaba {bot.user}! Ben bir botum!')
+    # Kullanıcının yazdığı yere (sohbet ekranına) mesaj gönderir:
+    # "Merhaba [botun adı]! Ben bir botum!"
+
+# Başka bir komut ekliyoruz: Bu komut, bir kişinin Discord sunucusuna ne zaman katıldığını gösterir.
+@bot.command()  # Bot için yeni bir komut oluşturuyoruz.
+async def joined(ctx, member: discord.Member):  
+    """Bir kişinin sunucuya ne zaman katıldığını söyler."""
+    # Kullanıcı "$joined @kisiadi" yazarsa, bu komut çalışır.
+    await ctx.send('{member.name} joined {discord.utils.format_dt(member.joined_at)}')
+    # Örneğin: "Ahmet joined 5 Aralık 2024"
+@bot.command()
+async def mem(ctx):
+    files = os.listdir("imeges")
+    selected_file = random.choice(files)
+    with open(f'imeges/{selected_file}', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+def get_duck_image_url():    
+    url = 'https://random-d.uk/api/random'
+    res = requests.get(url)
+    data = res.json()
+    return data['url']
+
+
+@bot.command('duck')
+async def duck(ctx):
+    '''duck komutunu çağırdığımızda, program ordek_resmi_urlsi_al fonksiyonunu çağırır.'''
+    image_url = get_duck_image_url()
+    await ctx.send(image_url)
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def plastik(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'plastik şişe, bant, poşet')
+    await ctx.send("plastiği denizden çıkartmaya yardım etmek için https://teamseas.org")
+    with open('imeges/platik.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def kagit(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'kagit, karton, kutular')
+    await ctx.send(" kağıtı geri dönüştürmek için https://www.gruener-punkt.de/en/politics-and-society/consumer-information/paper-recycling")
+    with open('imeges/kagit.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def cam(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'cam şişe, bardak, ayna.')
+    await ctx.send("camları geri dönüştürmrk için https://onecommunityglobal.org")
+    with open('imeges/cam.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def evsel(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'yemek atıkları')
+    await ctx.send("evsel atıkları gübre yapmak için https://teamtrees.org")
+    with open('imeges/yemek.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()  # Botun anlayacağı bir komut oluşturuyoruz.
+async def elektronik(ctx):  # "hello" adında bir komut. Kullanıcı "$hello" yazdığında bu çalışır.
+    await ctx.send(f'elektronik cihazlar, piller birde pillerin kendi atık kutusu vardır.')
+    await ctx.send("cihazınızı geri dönüştürmek için https://www.meta.com/tr-tr/help/orders-and-returns/1163380468026103/?srsltid=AfmBOorsyZxgk4GguJGarxL_WhDka44CrksOOhkfKF-puWuIsdZEC56v ")
+    with open('imeges/elek.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
